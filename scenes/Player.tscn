@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://ceupih35td6xj"]
+
+[ext_resource type="Script" uid="uid://c0kra3rio2e3h" path="res://scripts/pc_mode.gd" id="1_mdl7e"]
+[ext_resource type="PackedScene" uid="uid://buor30tlh33un" path="res://scenes/sword.tscn" id="1_p0vlq"]
+[ext_resource type="PackedScene" uid="uid://cauhyj020e06y" path="res://scenes/SwordKara.tscn" id="2_3li8b"]
+[ext_resource type="PackedScene" uid="uid://cjeylg65jnfi1" path="res://scenes/SwordMuka.tscn" id="3_mdl7e"]
+
+[node name="Player" type="XROrigin3D" unique_id=530252776 node_paths=PackedStringArray("left_controller", "right_controller", "camera")]
+script = ExtResource("1_mdl7e")
+left_controller = NodePath("ControllerLeft")
+right_controller = NodePath("ControllerRight")
+camera = NodePath("XRCamera3D")
+
+[node name="XRCamera3D" type="XRCamera3D" parent="." unique_id=1364854638]
+visible = false
+
+[node name="ControllerLeft" type="XRController3D" parent="." unique_id=1247890216]
+tracker = &"left_hand"
+
+[node name="Sword" parent="ControllerLeft" unique_id=1807966185 instance=ExtResource("1_p0vlq")]
+model_scene = ExtResource("2_3li8b")
+
+[node name="ControllerRight" type="XRController3D" parent="." unique_id=1534435105]
+tracker = &"right_hand"
+
+[node name="Sword" parent="ControllerRight" unique_id=348536963 instance=ExtResource("1_p0vlq")]
+sword_type = 1
+model_scene = ExtResource("3_mdl7e")

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ciacbsiohbx2m"]
+
+[ext_resource type="PackedScene" uid="uid://byie5eeho0wum" path="res://assets/the_mansion_gate.glb" id="1_u5sht"]
+
+[node name="HeavensGate" type="Node3D" unique_id=554997371]
+
+[node name="Sketchfab_Scene" parent="." unique_id=586887460 instance=ExtResource("1_u5sht")]

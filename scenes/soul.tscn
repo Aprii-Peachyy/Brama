@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://dpf78ljr2s36x"]
+
+[ext_resource type="Script" uid="uid://b7mkseo8dygy4" path="res://soul.gd" id="1_ivn1w"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n355p"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_ycbs3"]
+material = SubResource("StandardMaterial3D_n355p")
+radius = 0.15
+height = 0.3
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_s4ec8"]
+radius = 0.25
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jnmxf"]
+spread = 180.0
+initial_velocity_min = 2.0
+initial_velocity_max = 4.0
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1yp6w"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_k5whp"]
+material = SubResource("StandardMaterial3D_1yp6w")
+radius = 0.03
+height = 0.06
+
+[node name="Soul" type="Area3D" unique_id=864842828]
+script = ExtResource("1_ivn1w")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=686696453]
+mesh = SubResource("SphereMesh_ycbs3")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=916871672]
+omni_range = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1575384410]
+shape = SubResource("SphereShape3D_s4ec8")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=2114186788]
+emitting = false
+amount = 30
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_jnmxf")
+draw_pass_1 = SubResource("SphereMesh_k5whp")

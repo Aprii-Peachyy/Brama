@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cauhyj020e06y"]
+
+[ext_resource type="PackedScene" uid="uid://bijh4tqayx5tv" path="res://assets/ironclads_sword.glb" id="1_frk8a"]
+
+[node name="SwordKara" type="Node3D" unique_id=979093064]
+
+[node name="Swordkara" parent="." unique_id=976415918 instance=ExtResource("1_frk8a")]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, 0, -0.04906009, 0)

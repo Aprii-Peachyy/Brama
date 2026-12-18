@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://buor30tlh33un"]
+
+[ext_resource type="Script" uid="uid://bv4fhia0cqvys" path="res://scripts/sword.gd" id="1_ycbs3"]
+
+[sub_resource type="PackedScene" id="PackedScene_twkrm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n355p"]
+size = Vector3(0.6765137, 0.06757812, 0.12175293)
+
+[node name="Sword" type="Area3D" unique_id=1807966185 node_paths=PackedStringArray("tip")]
+script = ExtResource("1_ycbs3")
+tip = NodePath("Tip")
+model_scene = SubResource("PackedScene_twkrm")
+
+[node name="ModelHolder" type="Node3D" parent="." unique_id=2112028856]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=938463248]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 1.360645e-09, 0.33547193, 0)
+shape = SubResource("BoxShape3D_n355p")
+
+[node name="Tip" type="Marker3D" parent="." unique_id=120776839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02631028, 0.64704245, -0.008378416)

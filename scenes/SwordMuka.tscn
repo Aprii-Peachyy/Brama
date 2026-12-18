@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cjeylg65jnfi1"]
+
+[ext_resource type="PackedScene" uid="uid://dhqi7hwbc1n4p" path="res://assets/knight_sword.glb" id="2_7bpf6"]
+
+[node name="SwordMuka" type="Node3D" unique_id=67766199]
+
+[node name="Swordmuka" parent="." unique_id=1847314340 instance=ExtResource("2_7bpf6")]
+transform = Transform3D(-2.9565608e-09, 0.04, -6.0394996e-09, 0.039997797, 3.0197498e-09, 0.0004195821, 0.0004195821, -6.0081544e-09, -0.039997797, 0, -0.0830372, 0)
