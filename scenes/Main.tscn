@@ -4,6 +4,9 @@
 [ext_resource type="Script" uid="uid://bkyreyupk6j0c" path="res://scripts/test1.gd" id="1_rarhs"]
 [ext_resource type="Script" uid="uid://ces1j6plojyra" path="res://addons/godot-xr-tools/xr/start_xr.gd" id="2_rvslj"]
 [ext_resource type="PackedScene" uid="uid://dpf78ljr2s36x" path="res://scenes/soul.tscn" id="2_vcsgt"]
+[ext_resource type="PackedScene" uid="uid://ciacbsiohbx2m" path="res://scenes/Heavens_Gate.tscn" id="5_vcsgt"]
+[ext_resource type="Script" uid="uid://lhvq7262slj6" path="res://scripts/gate.gd" id="6_c01mt"]
+[ext_resource type="FontFile" uid="uid://brwk403evfntt" path="res://scenes/KyivRegion-Regular.ttf" id="7_nxtc6"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rvslj"]
 sky_top_color = Color(0.1713022, 0.051534884, 0.33226177, 1)
@@ -19,6 +22,9 @@ background_mode = 2
 sky = SubResource("Sky_0bbpv")
 tonemap_mode = 2
 ssao_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vcsgt"]
+size = Vector3(4, 3, 0.5)
 
 [node name="Main" type="Node3D" unique_id=1592094035]
 script = ExtResource("1_rarhs")
@@ -37,3 +43,23 @@ environment = SubResource("Environment_rarhs")
 [node name="XRToolsStartXR" type="Node" parent="." unique_id=765636229]
 script = ExtResource("2_rvslj")
 metadata/_custom_type_script = "uid://ces1j6plojyra"
+
+[node name="HeavensGate" parent="." unique_id=554997371 node_paths=PackedStringArray("zone", "label") instance=ExtResource("5_vcsgt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.8829514)
+script = ExtResource("6_c01mt")
+zone = NodePath("GateZone")
+label = NodePath("LivesLabel")
+
+[node name="GateZone" type="Area3D" parent="HeavensGate" unique_id=859125050]
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HeavensGate/GateZone" unique_id=323004516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.442486, 0)
+shape = SubResource("BoxShape3D_vcsgt")
+
+[node name="LivesLabel" type="Label3D" parent="HeavensGate" unique_id=207758284]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 3, 1)
+layers = 4
+pixel_size = 0.001
+font = ExtResource("7_nxtc6")
+font_size = 500

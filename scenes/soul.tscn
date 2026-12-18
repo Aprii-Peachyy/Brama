@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dpf78ljr2s36x"]
 
-[ext_resource type="Script" uid="uid://b7mkseo8dygy4" path="res://soul.gd" id="1_ivn1w"]
+[ext_resource type="Script" uid="uid://b7mkseo8dygy4" path="res://scripts/soul.gd" id="1_ivn1w"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n355p"]
 emission_enabled = true
@@ -32,6 +32,8 @@ radius = 0.03
 height = 0.06
 
 [node name="Soul" type="Area3D" unique_id=864842828]
+collision_layer = 4
+collision_mask = 4
 script = ExtResource("1_ivn1w")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=686696453]

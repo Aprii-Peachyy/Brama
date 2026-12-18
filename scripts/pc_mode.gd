@@ -9,6 +9,7 @@ var _mouse_sens := 0.003
 var _swinging := {}
 var _aim := Vector2(0.0, 1.2)  # x, y спільної точки прицілу
 
+const TURN_SPEED := 1.5  # радіан за секунду
 const SIDE_OFFSET := 0.3
 const FORWARD := -0.4
 
@@ -54,3 +55,11 @@ func _swing(ctrl: XRController3D) -> void:
 
 func _end_swing(ctrl: XRController3D) -> void:
 	_swinging[ctrl] = false
+
+func _process(delta: float) -> void:
+	if not pc_mode:
+		return
+	if Input.is_key_pressed(KEY_Q):
+		rotation.y += TURN_SPEED * delta
+	if Input.is_key_pressed(KEY_E):
+		rotation.y -= TURN_SPEED * delta

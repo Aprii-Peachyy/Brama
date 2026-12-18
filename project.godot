@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="You_Shall_Not_Pass_Курсова_Робота"
+config/name="Brama_Курсова_Робота"
 run/main_scene="uid://b4bgqnswk57ak"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"

@@ -5,3 +5,4 @@
 [node name="HeavensGate" type="Node3D" unique_id=554997371]
 
 [node name="Sketchfab_Scene" parent="." unique_id=586887460 instance=ExtResource("1_u5sht")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)

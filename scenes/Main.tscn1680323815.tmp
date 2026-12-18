@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://b4bgqnswk57ak"]
+
+[ext_resource type="PackedScene" uid="uid://ceupih35td6xj" path="res://scenes/Player.tscn" id="1_elqb8"]
+[ext_resource type="Script" uid="uid://bkyreyupk6j0c" path="res://scripts/test1.gd" id="1_rarhs"]
+[ext_resource type="Script" uid="uid://ces1j6plojyra" path="res://addons/godot-xr-tools/xr/start_xr.gd" id="2_rvslj"]
+[ext_resource type="PackedScene" uid="uid://dpf78ljr2s36x" path="res://scenes/soul.tscn" id="2_vcsgt"]
+[ext_resource type="PackedScene" uid="uid://ciacbsiohbx2m" path="res://scenes/Heavens_Gate.tscn" id="5_vcsgt"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rvslj"]
+sky_top_color = Color(0.1713022, 0.051534884, 0.33226177, 1)
+sky_horizon_color = Color(0.30843723, 0.28065217, 0.3636397, 1)
+ground_bottom_color = Color(0.16231066, 0.17093772, 0.22216111, 1)
+ground_horizon_color = Color(0.30843723, 0.28065217, 0.3636397, 1)
+
+[sub_resource type="Sky" id="Sky_0bbpv"]
+sky_material = SubResource("ProceduralSkyMaterial_rvslj")
+
+[sub_resource type="Environment" id="Environment_rarhs"]
+background_mode = 2
+sky = SubResource("Sky_0bbpv")
+tonemap_mode = 2
+ssao_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vcsgt"]
+size = Vector3(4, 3, 0.5)
+
+[node name="Main" type="Node3D" unique_id=1592094035]
+script = ExtResource("1_rarhs")
+soul_scene = ExtResource("2_vcsgt")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2116706751]
+transform = Transform3D(-0.71691066, -0.6547037, 0.23958752, 0, 0.3436597, 0.93909425, -0.697165, 0.6732467, -0.2463733, 0, 0, 0)
+light_color = Color(0.80021757, 0.7504797, 0.92583746, 1)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=233532820]
+environment = SubResource("Environment_rarhs")
+
+[node name="Player" parent="." unique_id=530252776 instance=ExtResource("1_elqb8")]
+
+[node name="XRToolsStartXR" type="Node" parent="." unique_id=765636229]
+script = ExtResource("2_rvslj")
+metadata/_custom_type_script = "uid://ces1j6plojyra"
+
+[node name="HeavensGate" parent="." unique_id=554997371 instance=ExtResource("5_vcsgt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.8829514)
+
+[node name="GateZone" type="Area3D" parent="HeavensGate" unique_id=859125050]
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HeavensGate/GateZone" unique_id=323004516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.442486, 0)
+shape = SubResource("BoxShape3D_vcsgt")
+
+[node name="LivesLabel" type="Label3D" parent="HeavensGate" unique_id=207758284]
+pixel_size = 0.001
