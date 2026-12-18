@@ -4,3 +4,7 @@
 /obj/
 .vs/
 /bin/
+export/
+builds/
+*.translation
+.import/
