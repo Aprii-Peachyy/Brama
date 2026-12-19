@@ -14,7 +14,10 @@ const SIDE_OFFSET := 0.3
 const FORWARD := -0.4
 
 func _ready() -> void:
+	camera.fov = 90.0
 	var xr := XRServer.primary_interface
+	left_controller.button_pressed.connect(_on_button)
+	right_controller.button_pressed.connect(_on_button)
 	pc_mode = xr == null or not xr.is_initialized()
 	if pc_mode:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -63,3 +66,10 @@ func _process(delta: float) -> void:
 		rotation.y += TURN_SPEED * delta
 	if Input.is_key_pressed(KEY_E):
 		rotation.y -= TURN_SPEED * delta
+
+func _on_button(button_name: String) -> void:
+	var gm := get_tree().get_first_node_in_group("game_manager")
+	if gm == null or not gm.is_over:
+		return
+	if button_name in ["ax_button", "by_button", "trigger_click", "grip_click"]:
+		gm.restart()

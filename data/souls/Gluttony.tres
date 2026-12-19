@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SoulData" format=3 uid="uid://dpicruskl7blr"]
+
+[ext_resource type="Script" uid="uid://cuu7nbd7sj6mh" path="res://scripts/soul_data.gd" id="1_jjsv6"]
+
+[resource]
+script = ExtResource("1_jjsv6")
+display_name = "GluttonySoul"
+color = Color(0.5409642, 0.25667983, 0, 1)
+required_sword = 2
+points = 20
+weight = 0.6
+min_wave = 3
+eats_souls = true
+eat_chance = 0.8
+seek_range = 4.0
+metadata/_custom_type_script = "uid://cuu7nbd7sj6mh"

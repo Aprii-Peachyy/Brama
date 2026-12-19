@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SoulData" format=3 uid="uid://b4swtj2fnp1qm"]
+
+[ext_resource type="Script" uid="uid://cuu7nbd7sj6mh" path="res://scripts/soul_data.gd" id="1_3752o"]
+[ext_resource type="Resource" uid="uid://cvyl014o4lwx7" path="res://data/souls/pure.tres" id="1_bhxpo"]
+
+[resource]
+script = ExtResource("1_3752o")
+lane = 2
+display_name = "envysoul"
+color = Color(0.15686275, 0.70980394, 0, 1)
+required_sword = 1
+points = 30
+weight = 0.7
+min_wave = 2
+mimic = true
+mimic_as = ExtResource("1_bhxpo")
+metadata/_custom_type_script = "uid://cuu7nbd7sj6mh"

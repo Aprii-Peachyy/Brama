@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SoulData" format=3 uid="uid://c00ncxv4cxmq6"]
+
+[ext_resource type="Script" uid="uid://cuu7nbd7sj6mh" path="res://scripts/soul_data.gd" id="1_76drp"]
+
+[resource]
+script = ExtResource("1_76drp")
+display_name = "SlothSoul"
+color = Color(0.2627451, 0.19607843, 0.8509804, 1)
+required_sword = 2
+speed = 1.5
+hp = 2
+points = 15
+weight = 0.8
+size = 2.0
+hit_speedup = 0.2
+shrink_per_hit = 0.2
+metadata/_custom_type_script = "uid://cuu7nbd7sj6mh"

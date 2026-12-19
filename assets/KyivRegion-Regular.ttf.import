@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://brwk403evfntt"
-path="res://.godot/imported/KyivRegion-Regular.ttf-7cd8ed28ca0eff9c009e90e24d2d7eed.fontdata"
+path="res://.godot/imported/KyivRegion-Regular.ttf-c9421968aa5586b9c40102fd2f029942.fontdata"
 
 [deps]
 
-source_file="res://scenes/KyivRegion-Regular.ttf"
-dest_files=["res://.godot/imported/KyivRegion-Regular.ttf-7cd8ed28ca0eff9c009e90e24d2d7eed.fontdata"]
+source_file="res://assets/KyivRegion-Regular.ttf"
+dest_files=["res://.godot/imported/KyivRegion-Regular.ttf-c9421968aa5586b9c40102fd2f029942.fontdata"]
 
 [params]
 

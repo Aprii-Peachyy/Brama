@@ -6,6 +6,7 @@ extends Node3D
 
 signal gate_breached
 signal soul_reached(soul)
+signal lives_changed(lives: int)
 
 var lives: int
 
@@ -13,7 +14,7 @@ func _ready() -> void:
 	if zone == null:
 		zone = find_child("GateZone", true, false)
 	if label == null:
-		label = find_child("LivesLabel", true, false)
+		label = find_child("GateLabel", true, false)
 	lives = max_lives
 	_update_label()
 	zone.area_entered.connect(_on_zone_entered)
@@ -21,11 +22,20 @@ func _ready() -> void:
 func _on_zone_entered(area: Area3D) -> void:
 	if area is Soul:
 		soul_reached.emit(area)
-		lives -= 1
-		_update_label()
+		if not area.data.is_pure():
+			lives -= 1
+			_update_label()
+			if lives <= 0:
+				gate_breached.emit()
 		area.queue_free()
-		if lives <= 0:
-			gate_breached.emit()
 
 func _update_label() -> void:
-	label.text = "Брама: %d" % lives
+	if label != null:
+		label.text = "Брама: %d" % lives
+	lives_changed.emit(lives)
+	
+func lose_life() -> void:
+	lives -= 1
+	_update_label()
+	if lives <= 0:
+		gate_breached.emit()

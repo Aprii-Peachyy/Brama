@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="MovementStrategy" format=3 uid="uid://cj3t751t3sv75"]
+
+[ext_resource type="Script" uid="uid://cxa6kdf1ai4qo" path="res://data/movement/MovemntStrategy.gd" id="1_ftrpx"]
+
+[resource]
+script = ExtResource("1_ftrpx")
+metadata/_custom_type_script = "uid://cxa6kdf1ai4qo"

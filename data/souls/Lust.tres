@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SoulData" format=3 uid="uid://dqdow86tsw0b5"]
+
+[ext_resource type="Resource" uid="uid://b3kcgai7rxoyj" path="res://data/movement/LustMovement.tres" id="1_g73sa"]
+[ext_resource type="Script" uid="uid://cuu7nbd7sj6mh" path="res://scripts/soul_data.gd" id="1_l88su"]
+
+[resource]
+script = ExtResource("1_l88su")
+display_name = "LustSoul"
+color = Color(0.9775037, 0.07559302, 0.9999998, 1)
+required_sword = 2
+speed = 2.5
+points = 20
+weight = 0.8
+min_wave = 2
+movement = ExtResource("1_g73sa")
+metadata/_custom_type_script = "uid://cuu7nbd7sj6mh"

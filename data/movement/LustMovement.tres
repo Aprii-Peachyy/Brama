@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="LustMovement" format=3 uid="uid://b3kcgai7rxoyj"]
+
+[ext_resource type="Script" uid="uid://bmtli06fl02r3" path="res://data/movement/lustmovement.gd" id="1_ccfge"]
+
+[resource]
+script = ExtResource("1_ccfge")
+metadata/_custom_type_script = "uid://bmtli06fl02r3"

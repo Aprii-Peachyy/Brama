@@ -1,12 +1,25 @@
 [gd_scene format=3 uid="uid://b4bgqnswk57ak"]
 
-[ext_resource type="PackedScene" uid="uid://ceupih35td6xj" path="res://scenes/Player.tscn" id="1_elqb8"]
-[ext_resource type="Script" uid="uid://bkyreyupk6j0c" path="res://scripts/test1.gd" id="1_rarhs"]
-[ext_resource type="Script" uid="uid://ces1j6plojyra" path="res://addons/godot-xr-tools/xr/start_xr.gd" id="2_rvslj"]
-[ext_resource type="PackedScene" uid="uid://dpf78ljr2s36x" path="res://scenes/soul.tscn" id="2_vcsgt"]
-[ext_resource type="PackedScene" uid="uid://ciacbsiohbx2m" path="res://scenes/Heavens_Gate.tscn" id="5_vcsgt"]
-[ext_resource type="Script" uid="uid://lhvq7262slj6" path="res://scripts/gate.gd" id="6_c01mt"]
-[ext_resource type="FontFile" uid="uid://brwk403evfntt" path="res://scenes/KyivRegion-Regular.ttf" id="7_nxtc6"]
+[ext_resource type="Script" uid="uid://bkyreyupk6j0c" path="res://scripts/Spawner.gd" id="1_o6xl0"]
+[ext_resource type="Script" uid="uid://cuu7nbd7sj6mh" path="res://scripts/soul_data.gd" id="2_choun"]
+[ext_resource type="PackedScene" uid="uid://ceupih35td6xj" path="res://scenes/Player.tscn" id="3_85g3d"]
+[ext_resource type="Resource" uid="uid://cvyl014o4lwx7" path="res://data/souls/pure.tres" id="3_ya4ey"]
+[ext_resource type="Script" uid="uid://ces1j6plojyra" path="res://addons/godot-xr-tools/xr/start_xr.gd" id="4_choun"]
+[ext_resource type="Resource" uid="uid://c00ncxv4cxmq6" path="res://data/souls/sloth.tres" id="4_eb6dy"]
+[ext_resource type="Resource" uid="uid://xnxtyw45njtj" path="res://data/souls/wraith.tres" id="5_trceg"]
+[ext_resource type="PackedScene" uid="uid://ciacbsiohbx2m" path="res://scenes/Heavens_Gate.tscn" id="5_ya4ey"]
+[ext_resource type="Script" uid="uid://lhvq7262slj6" path="res://scripts/gate.gd" id="6_eb6dy"]
+[ext_resource type="Resource" uid="uid://b4swtj2fnp1qm" path="res://data/souls/Envy.tres" id="6_ya4ey"]
+[ext_resource type="Resource" uid="uid://dst11dbbsrdjr" path="res://data/souls/Pride.tres" id="7_eb6dy"]
+[ext_resource type="Resource" uid="uid://daksyra8acu24" path="res://data/souls/Greed.tres" id="8_trceg"]
+[ext_resource type="Resource" uid="uid://dqdow86tsw0b5" path="res://data/souls/Lust.tres" id="9_a8y0u"]
+[ext_resource type="Resource" uid="uid://dpicruskl7blr" path="res://data/souls/Gluttony.tres" id="10_jkv2x"]
+[ext_resource type="Script" uid="uid://c1hs0uycm4l5y" path="res://scripts/audio_manager.gd" id="16_gqmmt"]
+[ext_resource type="Script" uid="uid://bstpryfdy3x6w" path="res://scripts/game_manager.gd" id="16_jbj1t"]
+[ext_resource type="AudioStream" uid="uid://dauctiuwwcjsr" path="res://sword_clash_2.wav" id="17_yc10j"]
+[ext_resource type="AudioStream" uid="uid://b2xwswanrimrg" path="res://Firebuff 1.wav" id="18_jscy8"]
+[ext_resource type="AudioStream" uid="uid://ca5mlo7oqaamg" path="res://Spell Impact 1.wav" id="19_pm3ni"]
+[ext_resource type="AudioStream" uid="uid://b5mm5s2cqmsda" path="res://Wave Attack 1.wav" id="20_y6deb"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rvslj"]
 sky_top_color = Color(0.1713022, 0.051534884, 0.33226177, 1)
@@ -24,11 +37,12 @@ tonemap_mode = 2
 ssao_enabled = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vcsgt"]
-size = Vector3(4, 3, 0.5)
+size = Vector3(5.2669067, 4.0532227, 0.5)
 
-[node name="Main" type="Node3D" unique_id=1592094035]
-script = ExtResource("1_rarhs")
-soul_scene = ExtResource("2_vcsgt")
+[node name="Main" type="Node3D" unique_id=1592094035 node_paths=PackedStringArray("manager")]
+script = ExtResource("1_o6xl0")
+pool = Array[ExtResource("2_choun")]([ExtResource("3_ya4ey"), ExtResource("4_eb6dy"), ExtResource("5_trceg"), ExtResource("10_jkv2x"), ExtResource("6_ya4ey"), ExtResource("8_trceg"), ExtResource("7_eb6dy"), ExtResource("9_a8y0u")])
+manager = NodePath("GameManager")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2116706751]
 transform = Transform3D(-0.71691066, -0.6547037, 0.23958752, 0, 0.3436597, 0.93909425, -0.697165, 0.6732467, -0.2463733, 0, 0, 0)
@@ -38,15 +52,15 @@ shadow_enabled = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=233532820]
 environment = SubResource("Environment_rarhs")
 
-[node name="Player" parent="." unique_id=530252776 instance=ExtResource("1_elqb8")]
+[node name="Player" parent="." unique_id=530252776 instance=ExtResource("3_85g3d")]
 
 [node name="XRToolsStartXR" type="Node" parent="." unique_id=765636229]
-script = ExtResource("2_rvslj")
+script = ExtResource("4_choun")
 metadata/_custom_type_script = "uid://ces1j6plojyra"
 
-[node name="HeavensGate" parent="." unique_id=554997371 node_paths=PackedStringArray("zone", "label") instance=ExtResource("5_vcsgt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.8829514)
-script = ExtResource("6_c01mt")
+[node name="HeavensGate" parent="." unique_id=554997371 node_paths=PackedStringArray("zone", "label") instance=ExtResource("5_ya4ey")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.492146)
+script = ExtResource("6_eb6dy")
 zone = NodePath("GateZone")
 label = NodePath("LivesLabel")
 
@@ -54,12 +68,22 @@ label = NodePath("LivesLabel")
 collision_mask = 4
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HeavensGate/GateZone" unique_id=323004516]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.442486, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04537964, 1.9690974, 0)
 shape = SubResource("BoxShape3D_vcsgt")
 
-[node name="LivesLabel" type="Label3D" parent="HeavensGate" unique_id=207758284]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 3, 1)
-layers = 4
-pixel_size = 0.001
-font = ExtResource("7_nxtc6")
-font_size = 500
+[node name="LivesLabel" type="Label3D" parent="HeavensGate" unique_id=1960142964]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.7622647, 0)
+font_size = 100
+
+[node name="GameManager" type="Node" parent="." unique_id=1962841022 node_paths=PackedStringArray("gate", "spawner", "audio")]
+script = ExtResource("16_jbj1t")
+gate = NodePath("../HeavensGate")
+spawner = NodePath("..")
+audio = NodePath("../AudioManager")
+
+[node name="AudioManager" type="Node" parent="." unique_id=479002124]
+script = ExtResource("16_gqmmt")
+sfx_hit = ExtResource("17_yc10j")
+sfx_die = ExtResource("18_jscy8")
+sfx_gate = ExtResource("19_pm3ni")
+sfx_gameover = ExtResource("20_y6deb")

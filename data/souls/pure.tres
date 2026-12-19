@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SoulData" format=3 uid="uid://cvyl014o4lwx7"]
+
+[ext_resource type="Script" uid="uid://cuu7nbd7sj6mh" path="res://scripts/soul_data.gd" id="1_yc7j5"]
+
+[resource]
+script = ExtResource("1_yc7j5")
+lane = 1
+display_name = "PureSoul"
+points = -10
+weight = 1.5
+metadata/_custom_type_script = "uid://cuu7nbd7sj6mh"
