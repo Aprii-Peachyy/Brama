@@ -75,3 +75,8 @@ func _find_spawn_pos(lane: int):
 
 func _on_soul_slashed(soul: Soul) -> void:
 	manager.on_soul_slashed(soul)
+
+func wave_progress() -> float:
+	if _wave_timer == null or _wave_timer.is_stopped():
+		return 0.0
+	return 1.0 - _wave_timer.time_left / _wave_timer.wait_time

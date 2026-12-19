@@ -1,25 +1,26 @@
 [gd_scene format=3 uid="uid://ceupih35td6xj"]
 
-[ext_resource type="Script" uid="uid://c0kra3rio2e3h" path="res://scripts/pc_mode.gd" id="1_mdl7e"]
-[ext_resource type="PackedScene" uid="uid://buor30tlh33un" path="res://scenes/sword.tscn" id="1_p0vlq"]
-[ext_resource type="PackedScene" uid="uid://cauhyj020e06y" path="res://scenes/SwordKara.tscn" id="2_3li8b"]
-[ext_resource type="PackedScene" uid="uid://clujaf3u776a3" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="2_qu4a1"]
-[ext_resource type="PackedScene" uid="uid://cwo4pdfaan8ao" path="res://scenes/hud.tscn" id="3_70d11"]
-[ext_resource type="PackedScene" uid="uid://cjeylg65jnfi1" path="res://scenes/SwordMuka.tscn" id="3_mdl7e"]
+[ext_resource type="Script" uid="uid://c0kra3rio2e3h" path="res://scripts/pc_mode.gd" id="1_tuyoq"]
+[ext_resource type="PackedScene" uid="uid://clujaf3u776a3" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="2_fjrip"]
+[ext_resource type="PackedScene" uid="uid://cwo4pdfaan8ao" path="res://scenes/hud.tscn" id="3_smehm"]
+[ext_resource type="PackedScene" uid="uid://buor30tlh33un" path="res://scenes/sword.tscn" id="4_ur7pv"]
+[ext_resource type="PackedScene" uid="uid://cauhyj020e06y" path="res://scenes/SwordKara.tscn" id="5_y4r1p"]
+[ext_resource type="PackedScene" uid="uid://cjeylg65jnfi1" path="res://scenes/SwordMuka.tscn" id="6_d2wvv"]
 
 [node name="Player" type="XROrigin3D" unique_id=530252776 node_paths=PackedStringArray("left_controller", "right_controller", "camera")]
-script = ExtResource("1_mdl7e")
+script = ExtResource("1_tuyoq")
 left_controller = NodePath("ControllerLeft")
 right_controller = NodePath("ControllerRight")
 camera = NodePath("XRCamera3D")
 
 [node name="XRCamera3D" type="XRCamera3D" parent="." unique_id=1364854638]
 
-[node name="HUDScreen" parent="XRCamera3D" unique_id=1921877492 instance=ExtResource("2_qu4a1")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.2, -0.66311944)
+[node name="HUDScreen" parent="XRCamera3D" unique_id=1921877492 instance=ExtResource("2_fjrip")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.24715741, -0.8267079)
 screen_size = Vector2(3, 1.5)
 collision_layer = 5242880
-scene = ExtResource("3_70d11")
+scene = ExtResource("3_smehm")
+viewport_size = Vector2(300, 100)
 transparent = 1
 unshaded = true
 scene_properties_keys = PackedStringArray("hud.gd")
@@ -27,12 +28,12 @@ scene_properties_keys = PackedStringArray("hud.gd")
 [node name="ControllerLeft" type="XRController3D" parent="." unique_id=1247890216]
 tracker = &"left_hand"
 
-[node name="Sword" parent="ControllerLeft" unique_id=1807966185 instance=ExtResource("1_p0vlq")]
-model_scene = ExtResource("2_3li8b")
+[node name="Sword" parent="ControllerLeft" unique_id=1807966185 instance=ExtResource("4_ur7pv")]
+model_scene = ExtResource("5_y4r1p")
 
 [node name="ControllerRight" type="XRController3D" parent="." unique_id=1534435105]
 tracker = &"right_hand"
 
-[node name="Sword" parent="ControllerRight" unique_id=348536963 instance=ExtResource("1_p0vlq")]
+[node name="Sword" parent="ControllerRight" unique_id=348536963 instance=ExtResource("4_ur7pv")]
 sword_type = 1
-model_scene = ExtResource("3_mdl7e")
+model_scene = ExtResource("6_d2wvv")

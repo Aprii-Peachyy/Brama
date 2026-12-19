@@ -11,30 +11,45 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ahhtf")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=885241116]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=146476480]
 layout_mode = 1
-anchors_preset = 10
+anchors_preset = 15
 anchor_right = 1.0
-offset_bottom = 67.0
+anchor_bottom = 1.0
 grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(12, 0)
+alignment = 1
 
-[node name="WaveLabel" type="Label" parent="HBoxContainer" unique_id=1021143638]
+[node name="WaveProgress" type="ProgressBar" parent="VBoxContainer" unique_id=1294718447]
+modulate = Color(1, 1, 1, 0.29411766)
+custom_minimum_size = Vector2(300, 34)
 layout_mode = 2
-size_flags_horizontal = 6
-theme_override_colors/font_outline_color = Color(0.101960786, 0.039215688, 0.18039216, 1)
+size_flags_horizontal = 4
+max_value = 1.0
+step = 0.001
+show_percentage = false
+
+[node name="WaveLabel" type="Label" parent="VBoxContainer/WaveProgress" unique_id=464799733]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 5
 theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="ScoreLabel" type="Label" parent="HBoxContainer" unique_id=954799988]
-layout_mode = 2
-theme_override_colors/font_outline_color = Color(0.101960786, 0.039215688, 0.18039216, 1)
-theme_override_font_sizes/font_size = 24
-horizontal_alignment = 2
-
-[node name="LivesLabel" type="Label" parent="HBoxContainer" unique_id=1262149402]
-layout_mode = 2
-theme_override_colors/font_outline_color = Color(0.101960786, 0.039215688, 0.18039216, 1)
-theme_override_font_sizes/font_size = 24
+[node name="ScoreLabel" type="Label" parent="." unique_id=2094086232]
+layout_mode = 1
+offset_right = 1152.0
+offset_bottom = 61.0
+offset_transform_enabled = true
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
 
 [node name="MessageLabel" type="Label" parent="." unique_id=175941433]
 layout_mode = 1
@@ -44,6 +59,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 1
+theme_override_font_sizes/font_size = 64
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PopupLabel" type="Label" parent="." unique_id=534488942]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
 theme_override_font_sizes/font_size = 64
 horizontal_alignment = 1
 vertical_alignment = 1
