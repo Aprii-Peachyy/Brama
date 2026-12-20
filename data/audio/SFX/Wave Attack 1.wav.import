@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://b5mm5s2cqmsda"
-path="res://.godot/imported/Wave Attack 1.wav-48a5ec5ca44c4ddea8340abfdf44e1c4.sample"
+path="res://.godot/imported/Wave Attack 1.wav-103258e56f7a8e2cb18d7b847b9e19ad.sample"
 
 [deps]
 
-source_file="res://Wave Attack 1.wav"
-dest_files=["res://.godot/imported/Wave Attack 1.wav-48a5ec5ca44c4ddea8340abfdf44e1c4.sample"]
+source_file="res://data/audio/SFX/Wave Attack 1.wav"
+dest_files=["res://.godot/imported/Wave Attack 1.wav-103258e56f7a8e2cb18d7b847b9e19ad.sample"]
 
 [params]
 

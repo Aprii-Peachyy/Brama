@@ -11,4 +11,5 @@ speed = 5.0
 points = 50
 weight = 0.4
 size = 2.0
+show_core = false
 metadata/_custom_type_script = "uid://cuu7nbd7sj6mh"

@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://b2xwswanrimrg"
-path="res://.godot/imported/Firebuff 1.wav-89bcd45cfce09ed80ac21daee1312b77.sample"
+path="res://.godot/imported/Firebuff 1.wav-8aec3e00beaf9d3ca5a12ea11e0ddd52.sample"
 
 [deps]
 
-source_file="res://Firebuff 1.wav"
-dest_files=["res://.godot/imported/Firebuff 1.wav-89bcd45cfce09ed80ac21daee1312b77.sample"]
+source_file="res://data/audio/SFX/Firebuff 1.wav"
+dest_files=["res://.godot/imported/Firebuff 1.wav-8aec3e00beaf9d3ca5a12ea11e0ddd52.sample"]
 
 [params]
 

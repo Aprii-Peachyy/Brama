@@ -13,4 +13,5 @@ points = 20
 weight = 0.8
 min_wave = 2
 movement = ExtResource("1_g73sa")
+show_core = false
 metadata/_custom_type_script = "uid://cuu7nbd7sj6mh"

@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://ca5mlo7oqaamg"
-path="res://.godot/imported/Spell Impact 1.wav-e5b9bb88f5923476b8e674b2b5cfb470.sample"
+path="res://.godot/imported/Spell Impact 1.wav-465a5ffc1c9e5eb96177f3a9aa5bf200.sample"
 
 [deps]
 
-source_file="res://Spell Impact 1.wav"
-dest_files=["res://.godot/imported/Spell Impact 1.wav-e5b9bb88f5923476b8e674b2b5cfb470.sample"]
+source_file="res://data/audio/SFX/Spell Impact 1.wav"
+dest_files=["res://.godot/imported/Spell Impact 1.wav-465a5ffc1c9e5eb96177f3a9aa5bf200.sample"]
 
 [params]
 

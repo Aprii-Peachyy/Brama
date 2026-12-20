@@ -4,6 +4,7 @@ extends Node
 @export var sfx_die: AudioStream
 @export var sfx_gate: AudioStream
 @export var sfx_gameover: AudioStream
+@export var sfx_lock: AudioStream
 
 func play_at(stream: AudioStream, pos: Vector3) -> void:
 	if stream == null:

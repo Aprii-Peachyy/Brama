@@ -16,6 +16,8 @@ var _popup_tween: Tween
 
 func _ready() -> void:
 	add_to_group("game_manager")
+	gate.lock_broken.connect(_on_lock_broken)
+	gate.lives_changed.connect(_on_lives_changed)
 	gate.gate_breached.connect(_on_gate_breached)
 	gate.soul_reached.connect(_on_soul_reached)
 	spawner.wave_changed.connect(_on_wave_changed)
@@ -81,7 +83,8 @@ func on_soul_slashed(soul: Soul) -> void:
 	score = maxi(score + pts, 0)
 	if soul.data.is_pure():
 		gate.lose_life()
-		_popup("Невинну душу вбито!", Color(1.0, 0.45, 0.45))
+		if not is_over:
+			_popup("Невинну душу вбито!\nБрама: %d" % gate.lives, Color(1.0, 0.1, 0.1))
 	_refresh()
 
 func _on_soul_reached(soul) -> void:
@@ -89,7 +92,7 @@ func _on_soul_reached(soul) -> void:
 		return
 	if not soul.data.is_pure():
 		_play_at("sfx_gate", soul.global_position)
-		_popup("Грішник проник у браму!", Color(1.0, 0.35, 0.35))
+		_popup("Грішник проник у браму!\nБрама: %d" % gate.lives, Color(1.0, 0.1, 0.1))
 
 func _on_wave_changed(w: int) -> void:
 	wave = w
@@ -109,6 +112,13 @@ func _on_gate_breached() -> void:
 	await get_tree().create_timer(auto_restart_delay).timeout
 	restart()
 
+func _on_lives_changed(l: int) -> void:
+	var bar := _find("GateBar") as ProgressBar
+	if bar:
+		bar.max_value = gate.max_lives
+		bar.value = l
+	_text("LivesLabel", str(l))
+
 func _refresh() -> void:
 	score_changed.emit(score)
 	_text("ScoreLabel", str(score))
@@ -120,3 +130,6 @@ func restart() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if is_over and event is InputEventKey and event.pressed and event.keycode == KEY_R:
 		restart()
+
+func _on_lock_broken(pos: Vector3) -> void:
+	_play_at("sfx_lock", pos)

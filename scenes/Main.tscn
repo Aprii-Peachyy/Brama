@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bkyreyupk6j0c" path="res://scripts/Spawner.gd" id="1_o6xl0"]
 [ext_resource type="Script" uid="uid://cuu7nbd7sj6mh" path="res://scripts/soul_data.gd" id="2_choun"]
-[ext_resource type="PackedScene" uid="uid://ceupih35td6xj" path="res://scenes/Player.tscn" id="3_85g3d"]
+[ext_resource type="PackedScene" uid="uid://ceupih35td6xj" path="res://scenes/player.tscn" id="3_85g3d"]
 [ext_resource type="Resource" uid="uid://cvyl014o4lwx7" path="res://data/souls/pure.tres" id="3_ya4ey"]
 [ext_resource type="Script" uid="uid://ces1j6plojyra" path="res://addons/godot-xr-tools/xr/start_xr.gd" id="4_choun"]
 [ext_resource type="Resource" uid="uid://c00ncxv4cxmq6" path="res://data/souls/sloth.tres" id="4_eb6dy"]
@@ -14,12 +14,18 @@
 [ext_resource type="Resource" uid="uid://daksyra8acu24" path="res://data/souls/Greed.tres" id="8_trceg"]
 [ext_resource type="Resource" uid="uid://dqdow86tsw0b5" path="res://data/souls/Lust.tres" id="9_a8y0u"]
 [ext_resource type="Resource" uid="uid://dpicruskl7blr" path="res://data/souls/Gluttony.tres" id="10_jkv2x"]
+[ext_resource type="Shader" uid="uid://xsgbuylh3san" path="res://scripts/mist_bank.gdshader" id="15_og1vs"]
+[ext_resource type="Shader" uid="uid://b5hbdbks25q2t" path="res://scripts/heaven_glow.gdshader" id="15_y6deb"]
+[ext_resource type="FastNoiseLite" uid="uid://33a53lgf5i80" path="res://data/mistbank.tres" id="16_2wyq8"]
 [ext_resource type="Script" uid="uid://c1hs0uycm4l5y" path="res://scripts/audio_manager.gd" id="16_gqmmt"]
 [ext_resource type="Script" uid="uid://bstpryfdy3x6w" path="res://scripts/game_manager.gd" id="16_jbj1t"]
-[ext_resource type="AudioStream" uid="uid://dauctiuwwcjsr" path="res://sword_clash_2.wav" id="17_yc10j"]
-[ext_resource type="AudioStream" uid="uid://b2xwswanrimrg" path="res://Firebuff 1.wav" id="18_jscy8"]
-[ext_resource type="AudioStream" uid="uid://ca5mlo7oqaamg" path="res://Spell Impact 1.wav" id="19_pm3ni"]
-[ext_resource type="AudioStream" uid="uid://b5mm5s2cqmsda" path="res://Wave Attack 1.wav" id="20_y6deb"]
+[ext_resource type="AudioStream" uid="uid://dauctiuwwcjsr" path="res://data/audio/SFX/sword_clash_2.wav" id="17_yc10j"]
+[ext_resource type="AudioStream" uid="uid://b2xwswanrimrg" path="res://data/audio/SFX/Firebuff 1.wav" id="18_jscy8"]
+[ext_resource type="AudioStream" uid="uid://ca5mlo7oqaamg" path="res://data/audio/SFX/Spell Impact 1.wav" id="19_pm3ni"]
+[ext_resource type="AudioStream" uid="uid://b5mm5s2cqmsda" path="res://data/audio/SFX/Wave Attack 1.wav" id="20_y6deb"]
+[ext_resource type="Shader" uid="uid://dqxvd4sl56crf" path="res://scripts/cloud_floor.gdshader" id="22_jscy8"]
+[ext_resource type="AudioStream" uid="uid://be13s34il116s" path="res://data/audio/SFX/lock_lock.wav" id="22_pm3ni"]
+[ext_resource type="Shader" uid="uid://cnyfdspvy4rm" path="res://scripts/cloud_wall.gdshader" id="23_pm3ni"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rvslj"]
 sky_top_color = Color(0.1713022, 0.051534884, 0.33226177, 1)
@@ -35,18 +41,114 @@ background_mode = 2
 sky = SubResource("Sky_0bbpv")
 tonemap_mode = 2
 ssao_enabled = true
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 0.8
+glow_bloom = 0.15
+fog_enabled = true
+fog_light_color = Color(0.2901961, 0.18039216, 0.4509804, 1)
+fog_sun_scatter = 0.4
+fog_density = 0.05
+fog_sky_affect = 0.5
+fog_height_density = 9.984
+adjustment_enabled = true
+adjustment_brightness = 0.8
+adjustment_contrast = 1.07
+adjustment_saturation = 0.82
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vcsgt"]
-size = Vector3(5.2669067, 4.0532227, 0.5)
+size = Vector3(5.2669067, 2.37146, 0.5)
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_qkpxi"]
+noise = ExtResource("16_2wyq8")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fv21b"]
+render_priority = -3
+shader = ExtResource("15_og1vs")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_qkpxi")
+shader_parameter/mist_color = Color(0.55, 0.4, 0.78, 1)
+shader_parameter/strength = 0.8
+shader_parameter/speed = 0.01
+
+[sub_resource type="QuadMesh" id="QuadMesh_y6deb"]
+size = Vector2(24, 14)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yq6so"]
+render_priority = -3
+shader = ExtResource("15_y6deb")
+shader_parameter/glow_color = Color(1, 0.82, 0.5, 1)
+shader_parameter/intensity = 1.4
+
+[sub_resource type="QuadMesh" id="QuadMesh_pm3ni"]
+material = SubResource("ShaderMaterial_yq6so")
+size = Vector2(40, 22)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_jscy8"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_pm3ni"]
+noise = SubResource("FastNoiseLite_jscy8")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y6deb"]
+render_priority = 0
+shader = ExtResource("22_jscy8")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_pm3ni")
+shader_parameter/color_low = Color(0.18, 0.09, 0.32, 1)
+shader_parameter/color_high = Color(0.7, 0.55, 0.88, 1)
+shader_parameter/tiling = 0.02
+shader_parameter/speed = 0.002
+shader_parameter/fade_start = 25.0
+shader_parameter/fade_end = 70.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jscy8"]
+render_priority = -10
+albedo_color = Color(0.60740364, 0.5489191, 0.69871736, 1)
+emission_enabled = true
+emission = Color(0.29485464, 0.22122312, 0.34315562, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_gqmmt"]
+material = SubResource("StandardMaterial3D_jscy8")
+size = Vector2(100, 100)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_pm3ni"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_og1vs"]
+noise = SubResource("FastNoiseLite_pm3ni")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_og1vs"]
+render_priority = -5
+shader = ExtResource("23_pm3ni")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_og1vs")
+shader_parameter/wall_color = Color(0.45, 0.3, 0.65, 1)
+shader_parameter/speed = 0.01
+shader_parameter/base_y = -1.0
+shader_parameter/top_y = 16.0
+shader_parameter/strength = 0.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jscy8"]
+custom_aabb = AABB(0, 8, 0, 0, 0, 0)
+top_radius = 20.0
+bottom_radius = 20.0
+radial_segments = 48
+cap_top = false
+cap_bottom = false
 
 [node name="Main" type="Node3D" unique_id=1592094035 node_paths=PackedStringArray("manager")]
 script = ExtResource("1_o6xl0")
+wave_duration = 30.0
+min_spawn_interval = 0.5
+interval_step = 0.8
 pool = Array[ExtResource("2_choun")]([ExtResource("3_ya4ey"), ExtResource("4_eb6dy"), ExtResource("5_trceg"), ExtResource("10_jkv2x"), ExtResource("6_ya4ey"), ExtResource("8_trceg"), ExtResource("7_eb6dy"), ExtResource("9_a8y0u")])
 manager = NodePath("GameManager")
+converge = 0.3
+spawn_interval = 1.1
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2116706751]
-transform = Transform3D(-0.71691066, -0.6547037, 0.23958752, 0, 0.3436597, 0.93909425, -0.697165, 0.6732467, -0.2463733, 0, 0, 0)
-light_color = Color(0.80021757, 0.7504797, 0.92583746, 1)
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 0, 5)
+light_color = Color(1, 0.8862745, 0.65882355, 1)
+light_energy = 4.569
 shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=233532820]
@@ -59,21 +161,43 @@ script = ExtResource("4_choun")
 metadata/_custom_type_script = "uid://ces1j6plojyra"
 
 [node name="HeavensGate" parent="." unique_id=554997371 node_paths=PackedStringArray("zone", "label") instance=ExtResource("5_ya4ey")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.492146)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.0915875)
 script = ExtResource("6_eb6dy")
 zone = NodePath("GateZone")
 label = NodePath("LivesLabel")
+max_lives = 10
 
 [node name="GateZone" type="Area3D" parent="HeavensGate" unique_id=859125050]
 collision_mask = 4
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HeavensGate/GateZone" unique_id=323004516]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04537964, 1.9690974, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04537964, 1.128216, 0)
 shape = SubResource("BoxShape3D_vcsgt")
+
+[node name="mist wall" type="MeshInstance3D" parent="HeavensGate/GateZone" unique_id=1386861308]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.3308802, 2.5749726, -5.16781)
+material_override = SubResource("ShaderMaterial_fv21b")
+mesh = SubResource("QuadMesh_y6deb")
+
+[node name="mist wall2" type="MeshInstance3D" parent="HeavensGate/GateZone" unique_id=366074750]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.8311872, 2.5749726, -10.766697)
+material_override = SubResource("ShaderMaterial_fv21b")
+mesh = SubResource("QuadMesh_y6deb")
+
+[node name="mist wall3" type="MeshInstance3D" parent="HeavensGate/GateZone/mist wall2" unique_id=302780082]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.8919554, 0, -4.3200955)
+material_override = SubResource("ShaderMaterial_fv21b")
+mesh = SubResource("QuadMesh_y6deb")
 
 [node name="LivesLabel" type="Label3D" parent="HeavensGate" unique_id=1960142964]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.7622647, 0)
+visible = false
 font_size = 100
+
+[node name="Heavensglow" type="MeshInstance3D" parent="HeavensGate" unique_id=1983773140]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 8)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_pm3ni")
 
 [node name="GameManager" type="Node" parent="." unique_id=1962841022 node_paths=PackedStringArray("gate", "spawner", "audio")]
 script = ExtResource("16_jbj1t")
@@ -87,3 +211,16 @@ sfx_hit = ExtResource("17_yc10j")
 sfx_die = ExtResource("18_jscy8")
 sfx_gate = ExtResource("19_pm3ni")
 sfx_gameover = ExtResource("20_y6deb")
+sfx_lock = ExtResource("22_pm3ni")
+
+[node name="CloudFloor" type="MeshInstance3D" parent="." unique_id=157949109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+material_override = SubResource("ShaderMaterial_y6deb")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_gqmmt")
+
+[node name="CloudWall" type="MeshInstance3D" parent="." unique_id=466768618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1417637, 0)
+material_override = SubResource("ShaderMaterial_og1vs")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_jscy8")

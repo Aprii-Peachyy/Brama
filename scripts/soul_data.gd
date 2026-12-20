@@ -31,6 +31,7 @@ enum Lane { CENTER, SIDE, ANY }
 @export var seek_speed: float = 1.5      # швидкість підпливання вбік
 @export var eat_growth: float = 1.25     # множник розміру після з'їдання
 @export var eat_hp_gain: int = 1         # скільки ударів додає з'їдена душа
+@export var show_core: bool = true
 
 func is_pure() -> bool:
 	return required_sword == SwordReq.NONE

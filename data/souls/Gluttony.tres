@@ -13,4 +13,5 @@ min_wave = 3
 eats_souls = true
 eat_chance = 0.8
 seek_range = 4.0
+show_core = false
 metadata/_custom_type_script = "uid://cuu7nbd7sj6mh"

@@ -58,12 +58,12 @@ func _find_spawn_pos(lane: int):
 		var x: float
 		match lane:
 			SoulData.Lane.CENTER:
-				x = randf_range(-0.6, 0.6)
+				x = randf_range(-0.5, 0.5)
 			SoulData.Lane.SIDE:
-				x = (1.0 if randf() < 0.5 else -1.0) * randf_range(1.5, 2.0)
+				x = (1.0 if randf() < 0.5 else -1.0) * randf_range(2.2, 3.0)
 			_:
-				x = randf_range(-2.0, 2.0)
-		var y := randf_range(1.0, 1.6)
+				x = randf_range(-2.5, 2.5)
+		var y := randf_range(1.1, 1.6)
 		var free := true
 		for c in get_children():
 			if c is Soul and Vector2(c.global_position.x - x, c.global_position.y - y).length() < 0.8:

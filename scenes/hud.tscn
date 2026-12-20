@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cwo4pdfaan8ao"]
 
 [ext_resource type="Script" uid="uid://dutvepovq1l0w" path="res://scripts/hud.gd" id="1_ahhtf"]
+[ext_resource type="Theme" uid="uid://n6uj7ocalw0j" path="res://data/Theme/BramaTheme.tres" id="1_oo0fn"]
 
 [node name="HUD" type="Control" unique_id=173889317]
 layout_mode = 3
@@ -9,22 +10,23 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_oo0fn")
 script = ExtResource("1_ahhtf")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=146476480]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = 10
 anchor_right = 1.0
-anchor_bottom = 1.0
+offset_bottom = 106.0
 grow_horizontal = 2
-grow_vertical = 2
+pivot_offset = Vector2(40, 0)
 offset_transform_enabled = true
 offset_transform_position = Vector2(12, 0)
 alignment = 1
 
 [node name="WaveProgress" type="ProgressBar" parent="VBoxContainer" unique_id=1294718447]
 modulate = Color(1, 1, 1, 0.29411766)
-custom_minimum_size = Vector2(300, 34)
+custom_minimum_size = Vector2(560, 64)
 layout_mode = 2
 size_flags_horizontal = 4
 max_value = 1.0
@@ -36,20 +38,27 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 13.0
+offset_top = -29.5
+offset_right = 15.0
+offset_bottom = 35.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/outline_size = 5
-theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.18039216, 0.101960786, 0.19607843, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 90
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ScoreLabel" type="Label" parent="." unique_id=2094086232]
-layout_mode = 1
-offset_right = 1152.0
-offset_bottom = 61.0
+[node name="ScoreLabel" type="Label" parent="VBoxContainer" unique_id=2094086232]
+layout_mode = 2
+size_flags_horizontal = 17
 offset_transform_enabled = true
+theme_override_colors/font_color = Color(0.8054352, 0.8642502, 0.9022591, 1)
+theme_override_colors/font_outline_color = Color(0.18039216, 0.101960786, 0.19607843, 1)
 theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 50
 
 [node name="MessageLabel" type="Label" parent="." unique_id=175941433]
 layout_mode = 1
@@ -64,9 +73,12 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="PopupLabel" type="Label" parent="." unique_id=534488942]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-theme_override_font_sizes/font_size = 64
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 90
 horizontal_alignment = 1
 vertical_alignment = 1

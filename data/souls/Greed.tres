@@ -12,4 +12,6 @@ points = 20
 weight = 0.8
 min_wave = 2
 distance_scaling = true
+max_point_mult = 5.0
+show_core = false
 metadata/_custom_type_script = "uid://cuu7nbd7sj6mh"

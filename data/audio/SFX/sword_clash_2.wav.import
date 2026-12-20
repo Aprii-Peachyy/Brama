@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://dauctiuwwcjsr"
-path="res://.godot/imported/sword_clash_2.wav-56674e4f2873b89c681e871167a85d7f.sample"
+path="res://.godot/imported/sword_clash_2.wav-13a3482fe65bb1734c959a617547e7a3.sample"
 
 [deps]
 
-source_file="res://sword_clash_2.wav"
-dest_files=["res://.godot/imported/sword_clash_2.wav-56674e4f2873b89c681e871167a85d7f.sample"]
+source_file="res://data/audio/SFX/sword_clash_2.wav"
+dest_files=["res://.godot/imported/sword_clash_2.wav-13a3482fe65bb1734c959a617547e7a3.sample"]
 
 [params]
 
