@@ -8,16 +8,25 @@ static func create(data: SoulData) -> Soul:
 	soul.data = data
 	return soul
 
-static func pick(pool: Array[SoulData], wave: int) -> SoulData:
+static func pick(pool: Array[SoulData], wave: int, boosted: Array[SoulData] = [], factor: float = 1.0, only: Array[SoulData] = []) -> SoulData:
 	var total := 0.0
 	for d in pool:
-		if d.min_wave <= wave:
-			total += d.weight
+		total += _w(d, wave, boosted, factor, only)
+	if total <= 0.0:
+		return null
 	var r := randf() * total
 	for d in pool:
-		if d.min_wave > wave:
+		var w := _w(d, wave, boosted, factor, only)
+		if w <= 0.0:
 			continue
-		r -= d.weight
+		r -= w
 		if r <= 0.0:
 			return d
-	return pool[0]
+	return null
+
+static func _w(d: SoulData, wave: int, boosted: Array[SoulData], factor: float, only: Array[SoulData]) -> float:
+	if d.min_wave > wave:
+		return 0.0
+	if not only.is_empty() and not only.has(d):
+		return 0.0
+	return d.weight * (factor if boosted.has(d) else 1.0)

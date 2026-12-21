@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GameEvent" format=3 uid="uid://cl2nerdmuvan5"]
+
+[ext_resource type="Script" uid="uid://cuu7nbd7sj6mh" path="res://scripts/soul_data.gd" id="1_f367q"]
+[ext_resource type="Resource" uid="uid://daksyra8acu24" path="res://data/souls/Greed.tres" id="2_48ecm"]
+[ext_resource type="Script" uid="uid://lx2vjfxpy4sx" path="res://scripts/game_event.gd" id="2_bt5o4"]
+
+[resource]
+script = ExtResource("2_bt5o4")
+display_name = "Золота лихоманка"
+banner_color = Color(1, 0.84705883, 0.3019608, 1)
+tint = Color(1, 0.97633153, 0.7977378, 1)
+duration = 12.5
+spawn_rate_mult = 1.5
+only_souls = Array[ExtResource("1_f367q")]([ExtResource("2_48ecm")])
+description = "Спавняться лише жадібні душі. Вони платять багато. Не проґав свій шанс!"
+metadata/_custom_type_script = "uid://lx2vjfxpy4sx"

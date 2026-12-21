@@ -16,7 +16,6 @@
 [ext_resource type="Resource" uid="uid://dpicruskl7blr" path="res://data/souls/Gluttony.tres" id="10_jkv2x"]
 [ext_resource type="Shader" uid="uid://xsgbuylh3san" path="res://scripts/mist_bank.gdshader" id="15_og1vs"]
 [ext_resource type="Shader" uid="uid://b5hbdbks25q2t" path="res://scripts/heaven_glow.gdshader" id="15_y6deb"]
-[ext_resource type="FastNoiseLite" uid="uid://33a53lgf5i80" path="res://data/mistbank.tres" id="16_2wyq8"]
 [ext_resource type="Script" uid="uid://c1hs0uycm4l5y" path="res://scripts/audio_manager.gd" id="16_gqmmt"]
 [ext_resource type="Script" uid="uid://bstpryfdy3x6w" path="res://scripts/game_manager.gd" id="16_jbj1t"]
 [ext_resource type="AudioStream" uid="uid://dauctiuwwcjsr" path="res://data/audio/SFX/sword_clash_2.wav" id="17_yc10j"]
@@ -26,6 +25,16 @@
 [ext_resource type="Shader" uid="uid://dqxvd4sl56crf" path="res://scripts/cloud_floor.gdshader" id="22_jscy8"]
 [ext_resource type="AudioStream" uid="uid://be13s34il116s" path="res://data/audio/SFX/lock_lock.wav" id="22_pm3ni"]
 [ext_resource type="Shader" uid="uid://cnyfdspvy4rm" path="res://scripts/cloud_wall.gdshader" id="23_pm3ni"]
+[ext_resource type="Script" uid="uid://8wv8vaqqfbhy" path="res://scripts/event_manager.gd" id="26_2wyq8"]
+[ext_resource type="Resource" uid="uid://c3ta6ff3q8r83" path="res://data/Event/event_common.tres" id="27_2f3dj"]
+[ext_resource type="Script" uid="uid://lx2vjfxpy4sx" path="res://scripts/game_event.gd" id="28_yq6so"]
+[ext_resource type="Resource" uid="uid://uuk4oma8yg10" path="res://data/Event/envy_event.tres" id="29_yq6so"]
+[ext_resource type="Resource" uid="uid://3442hqf4kqpe" path="res://data/Event/wraith_event.tres" id="30_j8jky"]
+[ext_resource type="Resource" uid="uid://drseh4vo2pit1" path="res://data/Event/gluttony_event.tres" id="31_kmb1v"]
+[ext_resource type="Resource" uid="uid://cl2nerdmuvan5" path="res://data/Event/Greed_Event.tres" id="32_fuf3a"]
+[ext_resource type="Resource" uid="uid://b8hqout7hvok3" path="res://data/Event/lust_event.tres" id="33_pibwh"]
+[ext_resource type="Resource" uid="uid://bcikb45wgvce7" path="res://data/Event/Pride_Event.tres" id="34_c6pm6"]
+[ext_resource type="Resource" uid="uid://bivevckkxn3x2" path="res://data/Event/Sloth_event.tres" id="35_5he1u"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rvslj"]
 sky_top_color = Color(0.1713022, 0.051534884, 0.33226177, 1)
@@ -59,14 +68,9 @@ adjustment_saturation = 0.82
 [sub_resource type="BoxShape3D" id="BoxShape3D_vcsgt"]
 size = Vector3(5.2669067, 2.37146, 0.5)
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_qkpxi"]
-noise = ExtResource("16_2wyq8")
-seamless = true
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fv21b"]
 render_priority = -3
 shader = ExtResource("15_og1vs")
-shader_parameter/noise_tex = SubResource("NoiseTexture2D_qkpxi")
 shader_parameter/mist_color = Color(0.55, 0.4, 0.78, 1)
 shader_parameter/strength = 0.8
 shader_parameter/speed = 0.01
@@ -78,26 +82,21 @@ size = Vector2(24, 14)
 render_priority = -3
 shader = ExtResource("15_y6deb")
 shader_parameter/glow_color = Color(1, 0.82, 0.5, 1)
-shader_parameter/intensity = 1.4
+shader_parameter/intensity = 0.9
 
 [sub_resource type="QuadMesh" id="QuadMesh_pm3ni"]
 material = SubResource("ShaderMaterial_yq6so")
 size = Vector2(40, 22)
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_jscy8"]
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_pm3ni"]
-noise = SubResource("FastNoiseLite_jscy8")
-seamless = true
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_y6deb"]
 render_priority = 0
 shader = ExtResource("22_jscy8")
-shader_parameter/noise_tex = SubResource("NoiseTexture2D_pm3ni")
 shader_parameter/color_low = Color(0.18, 0.09, 0.32, 1)
 shader_parameter/color_high = Color(0.7, 0.55, 0.88, 1)
-shader_parameter/tiling = 0.02
-shader_parameter/speed = 0.002
+shader_parameter/tiling = 0.08
+shader_parameter/speed = 0.01
+shader_parameter/detail = 0.35
+shader_parameter/contrast = 1.6
 shader_parameter/fade_start = 25.0
 shader_parameter/fade_end = 70.0
 
@@ -111,20 +110,13 @@ emission = Color(0.29485464, 0.22122312, 0.34315562, 1)
 material = SubResource("StandardMaterial3D_jscy8")
 size = Vector2(100, 100)
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_pm3ni"]
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_og1vs"]
-noise = SubResource("FastNoiseLite_pm3ni")
-seamless = true
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_og1vs"]
 render_priority = -5
 shader = ExtResource("23_pm3ni")
-shader_parameter/noise_tex = SubResource("NoiseTexture2D_og1vs")
-shader_parameter/wall_color = Color(0.45, 0.3, 0.65, 1)
+shader_parameter/wall_color = Color(0.62, 0.45, 0.85, 1)
 shader_parameter/speed = 0.01
-shader_parameter/base_y = -1.0
-shader_parameter/top_y = 16.0
+shader_parameter/base_y = -2.0
+shader_parameter/top_y = 14.0
 shader_parameter/strength = 0.8
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_jscy8"]
@@ -224,3 +216,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1417637, 0)
 material_override = SubResource("ShaderMaterial_og1vs")
 cast_shadow = 0
 mesh = SubResource("CylinderMesh_jscy8")
+
+[node name="EventManager" type="Node" parent="." unique_id=1297869395 node_paths=PackedStringArray("spawner", "manager", "environment", "sun")]
+script = ExtResource("26_2wyq8")
+first_event = ExtResource("27_2f3dj")
+events = Array[ExtResource("28_yq6so")]([ExtResource("27_2f3dj"), ExtResource("29_yq6so"), ExtResource("30_j8jky"), ExtResource("31_kmb1v"), ExtResource("32_fuf3a"), ExtResource("33_pibwh"), ExtResource("34_c6pm6"), ExtResource("35_5he1u")])
+spawner = NodePath("..")
+manager = NodePath("../GameManager")
+environment = NodePath("../WorldEnvironment")
+sun = NodePath("../DirectionalLight3D")

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="GameEvent" format=3 uid="uid://bcikb45wgvce7"]
+
+[ext_resource type="Script" uid="uid://cuu7nbd7sj6mh" path="res://scripts/soul_data.gd" id="1_kukan"]
+[ext_resource type="Script" uid="uid://lx2vjfxpy4sx" path="res://scripts/game_event.gd" id="2_28w1y"]
+[ext_resource type="Resource" uid="uid://dst11dbbsrdjr" path="res://data/souls/Pride.tres" id="2_bdv4d"]
+
+[resource]
+script = ExtResource("2_28w1y")
+display_name = "Первородний гріх"
+banner_color = Color(0.8819871, 0.31895855, 0.25019908, 1)
+tint = Color(0.97633153, 0.76862043, 0.76737565, 1)
+duration = 0.0
+min_wave = 4
+spawn_rate_mult = 1.5
+boost_factor = 2.0
+only_souls = Array[ExtResource("1_kukan")]([ExtResource("2_bdv4d")])
+saturation = 0.9
+description = "Перворідний гріх атакує Рай. Відбийся від нього!"
+force_any_lane = true
+metadata/_custom_type_script = "uid://lx2vjfxpy4sx"

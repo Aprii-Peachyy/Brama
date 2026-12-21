@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="GameEvent" format=3 uid="uid://3442hqf4kqpe"]
+
+[ext_resource type="Script" uid="uid://cuu7nbd7sj6mh" path="res://scripts/soul_data.gd" id="1_fl4du"]
+[ext_resource type="Resource" uid="uid://xnxtyw45njtj" path="res://data/souls/wraith.tres" id="2_734n1"]
+[ext_resource type="Script" uid="uid://lx2vjfxpy4sx" path="res://scripts/game_event.gd" id="2_jjpda"]
+
+[resource]
+script = ExtResource("2_jjpda")
+display_name = "Користувачи Тредс поплатилися"
+banner_color = Color(1, 0.23137255, 0.1882353, 1)
+tint = Color(1, 0.4082395, 0.3298608, 1)
+duration = 0.0
+speed_mult = 1.5
+boosted_souls = Array[ExtResource("1_fl4du")]([ExtResource("2_734n1")])
+boost_factor = 3.5
+description = "Гнів переповнює повітря. Усе стає швидше, а гнів частішає"
+bonus_souls = Array[ExtResource("1_fl4du")]([ExtResource("2_734n1")])
+bonus_mult = 2.0
+metadata/_custom_type_script = "uid://lx2vjfxpy4sx"

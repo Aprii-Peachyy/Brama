@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://dhjtpsi8hgr7o"]
+
+[ext_resource type="Script" uid="uid://cuqcovw8y86ce" path="res://scripts/Intro.gd" id="1_ioskq"]
+[ext_resource type="Theme" uid="uid://n6uj7ocalw0j" path="res://data/Theme/BramaTheme.tres" id="1_yjqpq"]
+
+[node name="Intro" type="Control" unique_id=520510553]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_yjqpq")
+script = ExtResource("1_ioskq")
+
+[node name="background" type="ColorRect" parent="." unique_id=1586130749]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.62916774, 0.5691514, 0.6803662, 1)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=342970577]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -550.0
+offset_top = -250.0
+offset_right = 550.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=420108866]
+layout_mode = 0
+offset_right = 1151.0
+offset_bottom = 648.0
+theme_override_constants/separation = 34
+
+[node name="Text" type="Label" parent="VBox" unique_id=495263972]
+custom_minimum_size = Vector2(1000, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="VBox" unique_id=522239991]
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="Skip" type="Button" parent="VBox/Buttons" unique_id=1638072481]
+layout_mode = 2
+text = "Пропустити"
+
+[node name="Next" type="Button" parent="VBox/Buttons" unique_id=936201592]
+layout_mode = 2
+text = "Далі
+"

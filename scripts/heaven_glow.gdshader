@@ -2,7 +2,7 @@ shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never, blend_add, fog_disabled;
 
 uniform vec4 glow_color : source_color = vec4(1.0, 0.82, 0.5, 1.0);
-uniform float intensity = 1.4;
+uniform float intensity = 0.9;
 
 void fragment() {
 	vec2 c = (UV - vec2(0.5, 0.55)) * vec2(1.0, 1.7);

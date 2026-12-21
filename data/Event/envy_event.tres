@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="GameEvent" format=3 uid="uid://uuk4oma8yg10"]
+
+[ext_resource type="Script" uid="uid://cuu7nbd7sj6mh" path="res://scripts/soul_data.gd" id="1_17fwq"]
+[ext_resource type="Resource" uid="uid://b4swtj2fnp1qm" path="res://data/souls/Envy.tres" id="2_41dy6"]
+[ext_resource type="Script" uid="uid://lx2vjfxpy4sx" path="res://scripts/game_event.gd" id="2_cytmk"]
+
+[resource]
+script = ExtResource("2_cytmk")
+display_name = "Лицеміри не впоралися з брехнею"
+banner_color = Color(0.54901963, 1, 0.47843137, 1)
+tint = Color(0.92947316, 1, 0.9309246, 1)
+duration = 0.0
+boosted_souls = Array[ExtResource("1_17fwq")]([ExtResource("2_41dy6")])
+boost_factor = 4.0
+description = "Усі душі вдягають чужі маски. Правда з'являється лише перед ударом."
+disguise_all = true
+bonus_souls = Array[ExtResource("1_17fwq")]([ExtResource("2_41dy6")])
+bonus_mult = 2.0
+metadata/_custom_type_script = "uid://lx2vjfxpy4sx"

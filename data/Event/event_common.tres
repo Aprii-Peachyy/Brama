@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GameEvent" format=3 uid="uid://c3ta6ff3q8r83"]
+
+[ext_resource type="Script" uid="uid://cuu7nbd7sj6mh" path="res://scripts/soul_data.gd" id="1_ya804"]
+[ext_resource type="Script" uid="uid://lx2vjfxpy4sx" path="res://scripts/game_event.gd" id="2_w3iby"]
+
+[resource]
+script = ExtResource("2_w3iby")
+display_name = "Типічний Вечір П'ятниці"
+banner_color = Color(0.8, 0.8, 0.8392157, 1)
+tint = Color(0.9529412, 0.9529412, 0.972549, 1)
+min_wave = 1
+saturation = 0.3
+weight = 2.0
+description = "Нічого нового чи секретного. Звичайний раунд."
+metadata/_custom_type_script = "uid://lx2vjfxpy4sx"

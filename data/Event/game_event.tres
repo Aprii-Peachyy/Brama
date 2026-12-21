@@ -1,0 +1,7 @@
+[gd_resource type="Resource" format=3 uid="uid://cm83gdsueg06"]
+
+[ext_resource type="Script" uid="uid://cuu7nbd7sj6mh" path="res://scripts/soul_data.gd" id="1_hcljt"]
+[ext_resource type="Script" uid="uid://lx2vjfxpy4sx" path="res://scripts/game_event.gd" id="2_rvq64"]
+
+[resource]
+script = ExtResource("2_rvq64")

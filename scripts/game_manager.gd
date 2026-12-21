@@ -9,10 +9,14 @@ signal game_over(final_score: int)
 @export var audio: Node
 @export var auto_restart_delay: float = 10.0
 
+
 var score := 0
 var wave := 1
 var is_over := false
 var _popup_tween: Tween
+var event_points := 1.0
+var event_bonus_souls: Array[SoulData] = []
+var event_bonus_mult := 1.0
 
 func _ready() -> void:
 	add_to_group("game_manager")
@@ -80,6 +84,11 @@ func on_soul_slashed(soul: Soul) -> void:
 		return
 	_play_at("sfx_die", soul.global_position)
 	var pts := int(soul.data.points * soul.points_mult) + soul.bonus_points
+	if pts > 0:
+		var m := event_points
+		if event_bonus_souls.has(soul.data):
+			m *= event_bonus_mult
+		pts = int(pts * m)
 	score = maxi(score + pts, 0)
 	if soul.data.is_pure():
 		gate.lose_life()

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="GameEvent" format=3 uid="uid://drseh4vo2pit1"]
+
+[ext_resource type="Script" uid="uid://cuu7nbd7sj6mh" path="res://scripts/soul_data.gd" id="1_xeyfu"]
+[ext_resource type="Script" uid="uid://lx2vjfxpy4sx" path="res://scripts/game_event.gd" id="2_62fub"]
+[ext_resource type="Resource" uid="uid://dpicruskl7blr" path="res://data/souls/Gluttony.tres" id="2_qa6y2"]
+
+[resource]
+script = ExtResource("2_62fub")
+display_name = "Бійня на фудкорті"
+banner_color = Color(0.7060026, 0.42673436, 0, 1)
+tint = Color(1, 0.9058309, 0.7977378, 1)
+duration = 0.0
+min_wave = 3
+spawn_rate_mult = 1.2
+boosted_souls = Array[ExtResource("1_xeyfu")]([ExtResource("2_qa6y2")])
+description = "Грішники їдять одне одного. Ненажерливості більше.
+"
+bonus_souls = Array[ExtResource("1_xeyfu")]([ExtResource("2_qa6y2")])
+all_eat = true
+metadata/_custom_type_script = "uid://lx2vjfxpy4sx"
