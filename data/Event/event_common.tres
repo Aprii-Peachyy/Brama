@@ -8,6 +8,7 @@ script = ExtResource("2_w3iby")
 display_name = "Типічний Вечір П'ятниці"
 banner_color = Color(0.8, 0.8, 0.8392157, 1)
 tint = Color(0.9529412, 0.9529412, 0.972549, 1)
+duration = 0.0
 min_wave = 1
 saturation = 0.3
 weight = 2.0

@@ -21,10 +21,7 @@ func _btn(node_name: String) -> Button:
 	return b
 
 func _on_play() -> void:
-	if Engine.has_meta("intro_seen"):
-		get_tree().change_scene_to_file(GAME_PATH)
-	else:
-		get_tree().change_scene_to_file(INTRO_PATH)
+	get_tree().change_scene_to_file(GAME_PATH)
 
 func _on_how() -> void:
 	Engine.set_meta("intro_from_menu", true)

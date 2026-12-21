@@ -191,6 +191,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 8)
 cast_shadow = 0
 mesh = SubResource("QuadMesh_pm3ni")
 
+[node name="CloudFloor" type="MeshInstance3D" parent="." unique_id=157949109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+material_override = SubResource("ShaderMaterial_y6deb")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_gqmmt")
+
+[node name="CloudWall" type="MeshInstance3D" parent="." unique_id=466768618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1417637, 0)
+material_override = SubResource("ShaderMaterial_og1vs")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_jscy8")
+
 [node name="GameManager" type="Node" parent="." unique_id=1962841022 node_paths=PackedStringArray("gate", "spawner", "audio")]
 script = ExtResource("16_jbj1t")
 gate = NodePath("../HeavensGate")
@@ -204,18 +216,6 @@ sfx_die = ExtResource("18_jscy8")
 sfx_gate = ExtResource("19_pm3ni")
 sfx_gameover = ExtResource("20_y6deb")
 sfx_lock = ExtResource("22_pm3ni")
-
-[node name="CloudFloor" type="MeshInstance3D" parent="." unique_id=157949109]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
-material_override = SubResource("ShaderMaterial_y6deb")
-cast_shadow = 0
-mesh = SubResource("PlaneMesh_gqmmt")
-
-[node name="CloudWall" type="MeshInstance3D" parent="." unique_id=466768618]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1417637, 0)
-material_override = SubResource("ShaderMaterial_og1vs")
-cast_shadow = 0
-mesh = SubResource("CylinderMesh_jscy8")
 
 [node name="EventManager" type="Node" parent="." unique_id=1297869395 node_paths=PackedStringArray("spawner", "manager", "environment", "sun")]
 script = ExtResource("26_2wyq8")

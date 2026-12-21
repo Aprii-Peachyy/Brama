@@ -1,10 +1,27 @@
-# Godot 4+ specific ignores
+# Кеш і згенеровані файли Godot (створюються заново при відкритті проєкту)
 .godot/
-/android/
-/obj/
-.vs/
-/bin/
+*.translation
+
+# Експорт і збірки
 export/
 builds/
-*.translation
-.import/
+*.exe
+*.pck
+*.zip
+*.dmg
+*.apk
+
+# Резервні та тимчасові файли редакторів
+*.tmp
+*.bak
+*~
+.vscode/
+.idea/
+
+# Системні файли
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Git LFS / Mono / інше, якщо колись знадобиться
+.mono/
